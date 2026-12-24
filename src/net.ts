@@ -5,7 +5,7 @@ import type { ShellState } from '../shared/protocol.ts';
 // The deployed Worker when served from GitHub Pages; a local `wrangler dev` otherwise.
 // (A function, not a constant, so this module also loads in Node.)
 export const serverUrl = () => location.hostname.endsWith('github.io')
-  ? 'wss://party-night.zancato-t.workers.dev'
+  ? 'wss://party-night.snowu.workers.dev'
   : `ws://${location.hostname || 'localhost'}:8799`;
 export const httpUrl = () => serverUrl().replace(/^ws/, 'http');
 

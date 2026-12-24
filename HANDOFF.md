@@ -58,7 +58,7 @@ party-night/
 - Rewrites `dist/bundle.js` → `dist/bundle.js?v=<short sha>` in `index.html`. Without this cache-bust, people get the old bundle after a deploy.
 
 **The server goes out with `npx wrangler deploy`,** run in `server/`. It does not deploy on push.
-- Wrangler is logged in to the Cloudflare account, which is under a **different email than the git one**. Workers land on `*.zancato-t.workers.dev`.
+- Wrangler is logged in to the Cloudflare account, which is under a **different email than the git one**. Workers land on `*.snowu.workers.dev`.
 - The Claude Code auto-mode classifier **blocks Claude from running `wrangler deploy`**. Run it yourself with `! cd server && npx wrangler deploy`.
 - Durable Objects on the free plan need **SQLite-backed classes**:
   ```jsonc
@@ -76,7 +76,7 @@ party-night/
 **The page picks its server by hostname.** Use a function, not a constant, so modules still load in Node tests:
 ```ts
 const serverUrl = () => location.hostname.endsWith('github.io')
-  ? 'wss://party-night.zancato-t.workers.dev'
+  ? 'wss://party-night.snowu.workers.dev'
   : `ws://${location.hostname || 'localhost'}:8787`;
 ```
 
