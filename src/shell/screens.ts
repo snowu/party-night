@@ -33,6 +33,7 @@ export function landing(hof: any, room: string) {
     ${nights.length ? `<div class="card hof"><h2>🏛️ Hall of fame</h2>
       ${hof.champions.length ? `<p class="muted">Most nights won: ${hof.champions.slice(0, 5).map((c: any) => `<b>${esc(c.name)}</b> ×${c.wins}`).join(' · ')}</p>` : ''}
       <ul>${nights.slice(0, 6).map((n: any) => `<li><span class="muted">${new Date(n.at).toLocaleDateString()}</span> ${n.podium.map((p: any, i: number) => `${['🥇', '🥈', '🥉'][i]} ${esc(p.name)}`).join(' ')}</li>`).join('')}</ul></div>` : ''}
+    <p class="muted center"><a href="https://snowu.github.io/">More from snowu</a></p>
   </div>`;
 }
 
